@@ -30,20 +30,20 @@ jobs:
               if not fname.endswith(".md"):
                   continue
 
-              # 規則 1：美中早報保留 3 天 (例如 2026-12-19_美中每日各三大重點早報.md)
+              # 規則 1：美中早報保留 2 天 (例如 2026-12-19_美中每日各三大重點早報.md)
               m_brief = re.match(r"^(\d{4}-\d{2}-\d{2})_美中每日各三大重點早報\.md$", fname)
               if m_brief:
                   file_date = datetime.strptime(m_brief.group(1), "%Y-%m-%d").date()
-                  if (today - file_date).days > 3:
+                  if (today - file_date).days > 2:
                       os.remove(fname)
                       deleted.append(fname)
                   continue
 
-              # 規則 2：tmp_ 暫存檔預設保留 3 天 (例如 tmp_2026-12-18_xxx.md)
+              # 規則 2：tmp_ 暫存檔預設保留 2 天 (例如 tmp_2026-12-18_xxx.md)
               m_tmp = re.match(r"^tmp_(\d{4}-\d{2}-\d{2})_.*\.md$", fname)
               if m_tmp:
                   file_date = datetime.strptime(m_tmp.group(1), "%Y-%m-%d").date()
-                  if (today - file_date).days > 3:
+                  if (today - file_date).days > 2:
                       os.remove(fname)
                       deleted.append(fname)
 
